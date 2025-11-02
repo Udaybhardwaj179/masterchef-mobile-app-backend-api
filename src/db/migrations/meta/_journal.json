@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1762071883121,
+      "tag": "0000_material_vector",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1762076882052,
+      "tag": "0001_chubby_hardball",
+      "breakpoints": true
+    }
+  ]
+}
