@@ -6,9 +6,10 @@ import  { db } from './config/db.js';
 import { and, eq } from "drizzle-orm";
 import { favoriteTable } from './db/schema.js';
 import { parse } from 'dotenv';
+import job from './config/cron.js';
 const app = express();
 const PORT = ENV.PORT || 8000;
-
+if(ENV.NODE_ENV==="production") job.start();
 // Middleware
 app.use(morgan('dev'));
 app.use(express.json()); // Add body-parser middleware
@@ -45,6 +46,9 @@ app.post("/api/data", async (req, res)=>{
   }
 
 })
+app.get("/health", (req, res)=>{
+  res.status(200).send("Server is  healthy");
+});
 app.get("/api/favourites/:userId", async (req, res)=>{
   try {
     const {userId} = req.params;
